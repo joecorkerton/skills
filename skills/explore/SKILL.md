@@ -1,56 +1,51 @@
 ---
 name: explore
-description: Explore a problem space from a blank slate and generate multiple grounded, divergent ideas before committing to a direction. Use when the user starts an "exploration", wants to brainstorm ways to deliver value quickly from existing capabilities, asks for multiple ideas or options, or says "blank slate" or "ideas only".
+description: Explore a problem space from a blank slate and generate multiple grounded, divergent ideas before committing to a direction. Use when the user starts an "exploration", wants ideas for delivering value quickly from existing capabilities, or specifies "ideas only".
 ---
 
 # Explore
 
-Divergent ideation **grounded** in what already exists. Widen the solution space before anyone commits to a direction, and stay **ideas only**: no specs, no code, and no premature plan.
+Divergent ideation **grounded** in what already exists. Widen the solution space around the user's goal so they can pick a direction before anyone plans, grills, or builds: stay **ideas only**.
 
 ## Process
 
 ### 1. Ground in reality first
 
-Before generating a single idea, inspect what exists in the workspace: `GLOSSARY.md` (if present), READMEs, interfaces or schemas, recent commits, and live capabilities. Finding facts is your job, not the user's—read the repo instead of interviewing them first.
+Inspect the workspace before generating ideas: read `GLOSSARY.md` (if present), READMEs, interfaces or schemas, and recent commits. Finding facts is your job, not the user's: read the repo instead of interviewing them first.
 
-Hunt for three things:
+Identify three things:
 
-- **Existing primitives** you can recombine cheaply.
-- **Hidden assets** already sitting in the system (data already collected, caches, tools, adjacent workflows).
-- **Hard limits** (rate limits, batch caps, latency, permissions, missing inputs) that shape what is fast vs. expensive.
+- **Primitives**: existing capabilities you can recombine cheaply.
+- **Hidden assets**: data already collected, caches, tools, or adjacent workflows already sitting in the system.
+- **Constraints**: rate limits, batch caps, latency, permissions, or missing inputs that separate cheap paths from expensive ones.
 
-If there is no codebase, ground in the constraints and assets the user stated.
+If there is no codebase, ground in the assets and constraints the user stated.
 
-**Done when:** you can name the specific capabilities, hidden assets, and real constraints your ideas will build on or work around.
+**Done when:** every primitive, hidden asset, and constraint you plan to use or work around is grounded in a specific file, interface, or line from the prompt.
 
-### 2. Widen the space across orthogonal angles
+### 2. Generate divergent ideas
 
-Generate multiple **radically different** directions rather than variations on the user's starting idea. Cover at least these four angles:
+Keep the user's stated outcome as the anchor. Address any direct questions or unknowns in the prompt, and evaluate the user's own starting idea as one candidate alongside genuinely **orthogonal** alternatives rather than minor variations on it.
 
-- **Fastest wedge**: deliver value in days with minimal new build (a packaged workflow, thin wrapper, internal concierge tool, or repackaging what already exists).
-- **Challenge the premise**: drop or invert an assumed step in the user's prompt (eliminate a manual input, flip who runs it, shift one-off work to continuous).
-- **Purpose-built**: a dedicated workflow or native surface where the target user already works.
-- **Ambitious unlock**: a higher-value capability one step beyond what the current system supports.
+Span the trade-off space across distinct angles, such as:
 
-Group ideas by angle or horizon (fastest to ship → biggest unlock) so the trade-off space is scannable at a glance.
+- **Fastest wedge**: deliver value quickly with minimal new build by recombining existing primitives.
+- **Challenge the premise**: drop or invert an assumption in the prompt (an input, a manual step, who runs it, or when it runs).
+- **Dedicated workflow**: a purpose-built path designed around the user's goal.
+- **Bigger unlock**: a higher-value direction one step beyond the current constraints.
 
-For each idea, give it a sharp name and cover three things tightly, using the project's domain language (`GLOSSARY.md`):
+For every idea, give it a sharp name and cover three fields using the project's domain language:
 
-- **Flow**: what happens end to end, tied to concrete primitives from Step 1.
-- **Why it works**: the specific leverage, shortcut, or hidden asset it exploits.
-- **Catch**: the real limit, bottleneck, or risk it runs into.
+- **Flow**: what happens end to end, citing specific primitives or hidden assets from Step 1.
+- **Why it works**: the leverage or shortcut it exploits for the user's goal.
+- **Catch**: the real constraint or risk it hits.
 
-**Done when:** every idea could only have been written for _this_ system, and at least one directly questions the user's starting premise.
+**Done when:** every open question in the prompt is addressed, the user's starting idea is accounted for, at least one idea challenges a premise in the prompt, and every idea has Flow, Why it works, and Catch tied to Step 1.
 
-### 3. Surface the shared primitives
+### 3. Present the map
 
-Look across your ideas and pull out:
+Group the ideas by horizon (fastest to ship → biggest unlock) so the trade-offs scan at a glance. Below the ideas, surface any **shared primitives** underneath them: reusable building blocks that unlock multiple directions at once.
 
-- **Shared building blocks**: the 2–4 underlying primitives that unlock multiple directions at once.
-- **Cross-cutting multipliers**: packaging, output shape, or UX moves that make _any_ chosen direction more actionable.
+Close by naming the sharpest forks in the road (for example, fastest wedge vs. bigger unlock) and inviting the user to pick one or two directions to zoom into next. Present the trade-offs neutrally unless the user asks for a recommendation.
 
-Good exploration leaves the user with a map of leverage points, not a flat menu.
-
-### 4. Hand back the map
-
-Stop at ideas. Point to the sharpest forks in the road (e.g. fastest wedge vs. zero-effort unlock) and invite the user to pick one or two to zoom into next. Hold off on picking a single winner unless asked, and save grilling, prototyping, and planning for once a direction is chosen.
+**Done when:** the response presents the grouped ideas, any shared primitives underneath them, and the forks to choose from next.
